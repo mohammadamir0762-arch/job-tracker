@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Internship Tracker</title>
+  <link rel="icon" href="icons/icon48.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dash">
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        <img src="icons/icon48.png" alt="" width="36" height="36">
+        <div>
+          <h1>Internship Tracker</h1>
+          <p id="subtitle" class="subtitle"></p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <nav class="tabs" aria-label="Views">
+          <button class="tab" id="tabApps" type="button">Applications</button>
+          <button class="tab" id="tabSites" type="button">Sites <span class="tab-count" id="siteCount"></span></button>
+        </nav>
+        <div class="menu-wrap">
+          <button id="settingsBtn" class="icon-btn" type="button" aria-label="Settings" aria-haspopup="true" aria-expanded="false" title="Settings"></button>
+          <div id="settingsMenu" class="menu" hidden>
+            <p class="menu-title">Settings</p>
+            <label class="toggle">
+              <input type="checkbox" id="autoSync">
+              <span class="switch" aria-hidden="true"></span>
+              <span class="toggle-text"><b>Check automatically</b><small>Update statuses, imports and messages every few hours</small></span>
+            </label>
+            <label class="toggle">
+              <input type="checkbox" id="reminders">
+              <span class="switch" aria-hidden="true"></span>
+              <span class="toggle-text"><b>Interview reminders</b><small>A notification a day and an hour before</small></span>
+            </label>
+            <label class="toggle">
+              <input type="checkbox" id="weeklySummary">
+              <span class="switch" aria-hidden="true"></span>
+              <span class="toggle-text"><b>Weekly summary</b><small>What you sent this week and what needs a follow-up</small></span>
+            </label>
+            <button id="reimport" class="menu-action" type="button">Delete all and import again</button>
+            <p class="menu-privacy">🔒 Private: everything stays on this computer. The tracker has no server and is blocked from sending data anywhere.</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div id="msgBanner" class="banner" hidden></div>
+
+    <section id="appsView" hidden>
+      <div class="stats" id="stats"></div>
+
+      <div class="charts">
+        <div class="card chart-card">
+          <div class="card-head">
+            <h2>Applications per week</h2>
+            <span class="card-sub">Last 12 weeks</span>
+          </div>
+          <div id="weekChart" class="week-chart"></div>
+        </div>
+        <div class="card chart-card">
+          <div class="card-head">
+            <h2>Pipeline</h2>
+            <span class="card-sub">Where your applications are now</span>
+          </div>
+          <div id="pipeline" class="pipeline"></div>
+        </div>
+      </div>
+
+      <div class="card upcoming" id="upcoming" hidden></div>
+
+      <div class="card list-card" id="listCard">
+        <div class="chips" id="chips" role="group" aria-label="Filter by status"></div>
+        <div class="toolbar">
+          <label class="search">
+            <span class="search-icon" id="searchIcon" aria-hidden="true"></span>
+            <input type="search" id="search" placeholder="Search company, role or notes" aria-label="Search applications">
+          </label>
+          <select id="siteFilter" class="select" aria-label="Filter by site"></select>
+          <select id="sort" class="select" aria-label="Sort">
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="updated">Recently updated</option>
+            <option value="company">Company A–Z</option>
+          </select>
+          <span class="spacer"></span>
+          <button id="sync" class="btn" type="button">Check now</button>
+          <button id="export" class="btn" type="button">Export CSV</button>
+          <button id="add" class="btn primary" type="button">Add</button>
+        </div>
+        <p id="info" class="info" role="status"></p>
+        <div id="list" class="list"></div>
+        <div class="list-foot"><button id="more" class="btn" type="button" hidden>Show more</button></div>
+      </div>
+    </section>
+
+    <section id="sitesView" hidden>
+      <div class="sites-head">
+        <div>
+          <h2>Job sites</h2>
+          <p class="hint">Connect the sites you use. Applications you send there are saved here, past ones are imported, and statuses update by themselves.</p>
+        </div>
+      </div>
+      <label class="search wide">
+        <span class="search-icon" id="siteSearchIcon" aria-hidden="true"></span>
+        <input type="search" id="siteSearch" placeholder="Search a site, or type any website (e.g. naukri.com)" aria-label="Search sites">
+      </label>
+      <p id="siteInfo" class="info" role="status"></p>
+      <div id="siteList"></div>
+    </section>
+  </div>
+
+  <div id="overlay" class="overlay" hidden></div>
+  <aside id="drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden></aside>
+  <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+
+  <script src="common.js"></script>
+  <script src="dashboard.js"></script>
+  <script src="sites.js"></script>
+</body>
+</html>

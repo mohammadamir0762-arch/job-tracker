@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="popup">
+  <header class="pop-head">
+    <img src="icons/icon48.png" alt="" width="28" height="28">
+    <div>
+      <h1>Internship Tracker</h1>
+      <p id="siteLine" class="site-line">&nbsp;</p>
+    </div>
+  </header>
+  <div class="counts" id="counts"></div>
+  <button id="next" class="pop-card" type="button" hidden></button>
+  <button id="follow" class="pop-card warn" type="button" hidden></button>
+  <div class="pop-actions">
+    <button id="connect" class="btn" type="button" hidden>Connect this site</button>
+    <button id="save" class="btn primary" type="button">Save this page as applied</button>
+    <button id="open" class="btn" type="button">Open tracker</button>
+  </div>
+  <p id="msg" role="status"></p>
+  <script src="common.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
