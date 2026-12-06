@@ -24,9 +24,9 @@ All data stays in your browser. The extension has no server and makes no network
 
 ## How to use
 
-1. Open the dashboard and add the job sites you use. Chrome will ask for permission for each site.
-2. Click **Import** to read your existing applications.
-3. Turn on background checks in Settings to keep statuses up to date.
+1. Open the dashboard, go to **Sites**, and connect the job sites you use. Chrome asks for permission for each site, and your past applications are imported automatically.
+2. Click **Check now** at any time to update the statuses.
+3. Turn on **Settings → Check automatically** to keep them up to date in the background.
 
 To start over, use **Settings → Delete all and import again**.
 
